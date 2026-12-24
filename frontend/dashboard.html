@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortlistAI | Opportunities</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="dashboard.html">Shortlist<span>AI</span></a>
+      <button class="button button-quiet" onclick="logout()">Log out</button>
+    </header>
+    <main class="page-shell">
+      <div id="notice" class="notice" role="status"></div>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">STUDENT DASHBOARD</p>
+          <h1>Welcome, <span id="studentName">Student</span></h1>
+          <p class="profile-line"><span id="branch">Branch not set</span><span id="cgpa">CGPA --</span><span id="graduationYear">Graduation year --</span></p>
+        </div>
+      </section>
+      <section class="stats-grid" aria-label="Recommendation summary">
+        <article class="stat-card"><span>Total eligible jobs</span><strong id="eligibleCount">--</strong></article>
+        <article class="stat-card"><span>Excellent matches</span><strong id="excellentCount">--</strong></article>
+        <article class="stat-card"><span>Strong matches</span><strong id="strongCount">--</strong></article>
+        <article class="stat-card"><span>Eligibility needs review</span><strong id="reviewCount">--</strong></article>
+        <article class="stat-card"><span>Saved jobs</span><strong id="savedCount">--</strong></article>
+      </section>
+      <section class="section-block resume-panel">
+        <div class="section-heading"><div><p class="eyebrow">PROFILE DOCUMENTS</p><h2>Your resumes</h2></div><p class="section-note">Upload one or more PDF or DOCX files. Each file can be up to 5 MB.</p></div>
+        <div class="resume-upload-row">
+          <label class="resume-picker" for="resumeFiles">Choose resumes<input id="resumeFiles" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple /></label>
+          <button id="uploadResumesButton" class="button button-primary" onclick="uploadResumes()">Upload resumes</button>
+          <span id="resumeUploadMessage" class="upload-message" role="status"></span>
+        </div>
+        <div id="resumeList" class="resume-list" aria-live="polite">Loading resumes...</div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">CURATED FOR YOUR PROFILE</p><h2>Recommended opportunities</h2></div>
+          <p class="section-note">Match scores describe profile fit. They do not predict interview outcomes.</p>
+        </div>
+        <div class="filters" aria-label="Filter recommended jobs">
+          <label>Match<select id="categoryFilter"><option value="">All match levels</option></select></label>
+          <label>Job type<select id="jobTypeFilter"><option value="">All job types</option></select></label>
+          <label>Company<select id="companyFilter"><option value="">All companies</option></select></label>
+          <label>Location<select id="locationFilter"><option value="">All locations</option></select></label>
+        </div>
+        <div id="jobContainer" class="jobs-grid" aria-live="polite">Loading opportunities...</div>
+      </section>
+      <section class="section-block review-block">
+        <div class="section-heading"><div><p class="eyebrow">CHECK BEFORE APPLYING</p><h2>Eligibility needs review</h2></div><p class="section-note">These roles may fit. Check the employer's official posting because extracted criteria were unclear.</p></div>
+        <div id="reviewContainer" class="jobs-grid" aria-live="polite"></div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">YOUR TRACKER</p><h2>Saved and active applications</h2></div></div>
+        <div id="applicationContainer" class="application-list" aria-live="polite">Loading your tracker...</div>
+      </section>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

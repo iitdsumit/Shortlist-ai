@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.zip
+backend/.venv/
+backend/venv/
+backend/**/__pycache__/
+backend/**/*.py[cod]
+backend/uploads/resumes/*
+!backend/uploads/resumes/.gitkeep
