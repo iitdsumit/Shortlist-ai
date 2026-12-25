@@ -9,3 +9,12 @@ python -m unittest test_experience_matching -v
 ```
 for server uvicorn app.main:app --reload
 for  job collecton again again -- python -m app.scheduler
+
+Run all tests python -m pytest -v
+
+Generate a detailed report python -m pytest -v --tb=short
+for powercell
+ to go to file cd "C:\coding vs\sumit_ai\shortlist-ai\backend"
+Activate your virtual environment .\venv\Scripts\Activate.ps1
+
+ Execute all tests      .\run_all_tests.ps1

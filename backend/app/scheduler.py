@@ -25,7 +25,7 @@ scheduler = BlockingScheduler(timezone="Asia/Kolkata")
 scheduler.add_job(
     run_job_collection,
     trigger="interval",
-    minutes=30,
+    minutes=5,
     id="job_collection",
     max_instances=1,
     coalesce=True,

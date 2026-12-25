@@ -19,7 +19,7 @@ profile = {
 db = SessionLocal()
 
 try:
-    result = save_student_profile(db=db, student_id=2, profile=profile)
+    result = save_student_profile(db=db, student_id=1, profile=profile)
 
     print(result)
 
